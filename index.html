@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medical Orchestra — AI-консилиум для медицины</title>
+  <meta name="description" content="Мультиагентная архитектура: Гастроэнтеролог, фармаколог, скептик и оркестратор. Пациент получает подготовку к приёму, врач экономит 15 минут на каждом визите." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            cyan: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden">
+  
+  <!-- Header -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-4">
+        <a href="#" class="flex items-center gap-2 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center text-white font-bold text-lg group-hover:shadow-lg group-hover:shadow-cyan-500/25 transition-shadow">
+            MO
+          </div>
+          <span class="font-semibold text-slate-800 text-lg hidden sm:block">
+            Medical Orchestra
+          </span>
+        </a>
+        
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#how-it-works" class="text-slate-600 hover:text-cyan-600 font-medium text-sm transition-colors relative group">
+            Как работает
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-500 transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#for-whom" class="text-slate-600 hover:text-cyan-600 font-medium text-sm transition-colors relative group">
+            Для кого
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-500 transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#pricing" class="text-slate-600 hover:text-cyan-600 font-medium text-sm transition-colors relative group">
+            Тарифы
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-500 transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#faq" class="text-slate-600 hover:text-cyan-600 font-medium text-sm transition-colors relative group">
+            FAQ
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-cyan-500 transition-all duration-300 group-hover:w-full"></span>
+          </a>
+        </nav>
+        
+        <div class="hidden md:block">
+          <a href="#cta" class="inline-block bg-cyan-500 hover:bg-cyan-600 text-white font-medium px-6 py-2.5 rounded-md shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 transition-all hover:scale-105">
+            Обсудить пилот
+          </a>
+        </div>
+        
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-slate-900">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg absolute w-full left-0 top-full">
+      <nav class="flex flex-col p-4 gap-2">
+        <a href="#how-it-works" class="text-left text-slate-700 hover:text-cyan-600 font-medium py-3 px-4 rounded-lg hover:bg-slate-50 transition-colors">Как работает</a>
+        <a href="#for-whom" class="text-left text-slate-700 hover:text-cyan-600 font-medium py-3 px-4 rounded-lg hover:bg-slate-50 transition-colors">Для кого</a>
+        <a href="#pricing" class="text-left text-slate-700 hover:text-cyan-600 font-medium py-3 px-4 rounded-lg hover:bg-slate-50 transition-colors">Тарифы</a>
+        <a href="#faq" class="text-left text-slate-700 hover:text-cyan-600 font-medium py-3 px-4 rounded-lg hover:bg-slate-50 transition-colors">FAQ</a>
+        <a href="#cta" class="mt-2 bg-cyan-500 hover:bg-cyan-600 text-center text-white font-medium w-full py-3 rounded-md">Обсудить пилот</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden" style="background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);">
+      <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(#0f172a 1px, transparent 1px), linear-gradient(90deg, #0f172a 1px, transparent 1px); background-size: 60px 60px;"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <!-- Left: Content -->
+          <div class="space-y-8">
+            <div class="reveal">
+              <span class="inline-block text-cyan-600 font-semibold text-xs sm:text-sm tracking-wider uppercase bg-cyan-50 px-4 py-2 rounded-full">
+                AI-Консилиум для медицины
+              </span>
+            </div>
+            
+            <h1 class="reveal stagger-1 text-4xl sm:text-5xl lg:text-[56px] font-bold text-slate-900 leading-tight tracking-tight">
+              Несколько агентов <span class="text-cyan-600">спорят</span> между собой — и один из них специально ищет, где остальные <span class="text-red-500">ошиблись</span>
+            </h1>
+            
+            <p class="reveal stagger-2 text-lg sm:text-xl text-slate-600 leading-relaxed max-w-xl">
+              Не бот — <strong class="text-slate-800">архитектура</strong>. Гастроэнтеролог, фармаколог, скептик и оркестратор. Пациент получает <strong>подготовку к приёму</strong>, врач экономит <strong>15 минут</strong> на каждом визите.
+            </p>
+            
+            <div class="reveal stagger-3 flex flex-col sm:flex-row gap-4">
+              <a href="#cta" class="inline-flex items-center justify-center bg-cyan-500 hover:bg-cyan-600 text-white font-semibold px-8 py-4 sm:py-6 rounded-md text-base shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all hover:scale-105 group">
+                Обсудить пилот 14 дней
+                <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+              </a>
+              <a href="#how-it-works" class="inline-flex items-center justify-center border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold px-8 py-4 sm:py-6 rounded-md text-base transition-colors">
+                Посмотреть, как работает
+              </a>
+            </div>
+            
+            <div class="reveal stagger-4 flex flex-wrap items-center gap-4 text-sm text-slate-500 pt-4">
+              <div class="flex items-center gap-2">
+                <i data-lucide="shield" class="w-4 h-4 text-emerald-500"></i>
+                <span>Без IT-отдела</span>
+              </div>
+              <div class="w-1 h-1 rounded-full bg-slate-300"></div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4 text-cyan-500"></i>
+                <span>Работает в Telegram</span>
+              </div>
+              <div class="w-1 h-1 rounded-full bg-slate-300 hidden sm:block"></div>
+              <span class="hidden sm:inline">Без интеграций</span>
+            </div>
+          </div>
+          
+          <!-- Right: Agent Visualization -->
+          <div class="reveal stagger-4 relative mt-10 lg:mt-0">
+            <div class="relative bg-white rounded-3xl shadow-2xl shadow-slate-200/50 p-6 sm:p-8 border border-slate-100">
+              <div class="flex items-center gap-3 pb-4 border-b border-slate-100 mb-6">
+                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                <div class="w-3 h-3 rounded-full bg-emerald-400"></div>
+                <span class="ml-2 text-sm text-slate-400">AI-Консилиум</span>
+              </div>
+              
+              <div class="space-y-4 relative z-10">
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100 animate-float" style="animation-delay: 0s;">
+                  <div class="w-12 h-12 rounded-xl bg-blue-500 flex items-center justify-center text-white shadow-lg shrink-0">
+                    <i data-lucide="stethoscope" class="w-6 h-6"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-semibold text-slate-800">Гастро</div>
+                    <div class="text-sm text-slate-500">Анализирует данные...</div>
+                  </div>
+                </div>
+                
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100 animate-float" style="animation-delay: 0.5s;">
+                  <div class="w-12 h-12 rounded-xl bg-violet-500 flex items-center justify-center text-white shadow-lg shrink-0">
+                    <i data-lucide="pill" class="w-6 h-6"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-semibold text-slate-800">Фармаколог</div>
+                    <div class="text-sm text-slate-500">Анализирует данные...</div>
+                  </div>
+                </div>
+                
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100 animate-float" style="animation-delay: 1s;">
+                  <div class="w-12 h-12 rounded-xl bg-red-500 flex items-center justify-center text-white shadow-lg shrink-0">
+                    <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-semibold text-slate-800">Скептик</div>
+                    <div class="text-sm text-slate-500">Ищет ошибки других агентов...</div>
+                  </div>
+                  <span class="px-3 py-1 bg-red-100 text-red-600 text-xs font-semibold rounded-full shrink-0">Ключевой</span>
+                </div>
+                
+                <div class="flex items-center gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100 animate-float" style="animation-delay: 1.5s;">
+                  <div class="w-12 h-12 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-lg shrink-0">
+                    <i data-lucide="git-merge" class="w-6 h-6"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="font-semibold text-slate-800">Оркестратор</div>
+                    <div class="text-sm text-slate-500">Анализирует данные...</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mt-6 p-4 bg-red-50 border border-red-100 rounded-xl relative z-10">
+                <div class="flex items-start gap-3">
+                  <i data-lucide="shield-alert" class="w-5 h-5 text-red-500 mt-0.5 shrink-0"></i>
+                  <div>
+                    <div class="font-semibold text-red-700 text-sm">Скептик нашёл ошибку</div>
+                    <div class="text-red-600 text-sm mt-1">«А почему никто не спросил про утренняя тошнота конкретнее? Это разные сценарии»</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="absolute -top-4 -right-4 w-24 h-24 bg-cyan-400/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-8 -left-8 w-32 h-32 bg-emerald-400/20 rounded-full blur-2xl pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-24 lg:py-32 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="inline-block text-cyan-600 font-semibold text-sm tracking-wider uppercase bg-cyan-50 px-4 py-2 rounded-full mb-6">Как работает</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Консилиум вместо одного голоса</h2>
+          <p class="text-lg text-slate-600 leading-relaxed">Четыре агента, каждый со своей ролью. Они не просто отвечают — они <strong class="text-slate-800">проверяют друг друга</strong>.</p>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="agent-card reveal bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-blue-500 flex items-center justify-center text-white shadow-lg mb-5 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="stethoscope" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Гастроэнтеролог</h3>
+            <p class="text-sm font-semibold text-blue-600 mb-3">Первичный анализ симптомов</p>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">Собирает анамнез, формирует гипотезы, предлагает направления для проверки</p>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-sm text-slate-500"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Анализ симптомов</span></div>
+              <div class="flex items-center gap-2 text-sm text-slate-500"><i data-lucide="check" class="w-4 h-4 text-blue-600 shrink-0"></i><span>Формирование гипотез</span></div>
+            </div>
+          </div>
+          
+          <div class="agent-card reveal bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-violet-500 flex items-center justify-center text-white shadow-lg mb-5 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="pill" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Фармаколог</h3>
+            <p class="text-sm font-semibold text-violet-600 mb-3">Проверяет взаимодействия</p>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">Анализирует текущие препараты, ищет противопоказания, дополняет картину</p>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-sm text-slate-500"><i data-lucide="check" class="w-4 h-4 text-violet-600 shrink-0"></i><span>Проверка препаратов</span></div>
+              <div class="flex items-center gap-2 text-sm text-slate-500"><i data-lucide="check" class="w-4 h-4 text-violet-600 shrink-0"></i><span>Взаимодействия</span></div>
+            </div>
+          </div>
+          
+          <div class="agent-card reveal bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group ring-2 ring-red-100 relative">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+              <span class="px-4 py-1 bg-red-500 text-white text-xs font-bold rounded-full shadow-lg shadow-red-500/25 whitespace-nowrap">Главное отличие</span>
+            </div>
+            <div class="w-14 h-14 rounded-xl bg-red-500 flex items-center justify-center text-white shadow-lg mb-5 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="shield-alert" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Скептик</h3>
+            <p class="text-sm font-semibold text-red-600 mb-3">Специально ищет ошибки</p>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">Задаёт неудобные вопросы, ловит слепые зоны других агентов</p>
+            <div class="space-y-2 relative z-10">
+              <div class="flex items-center gap-2 text-sm text-slate-500"><i data-lucide="check" class="w-4 h-4 text-red-600 shrink-0"></i><span>Критический анализ</span></div>
+              <div class="flex items-center gap-2 text-sm text-slate-500"><i data-lucide="check" class="w-4 h-4 text-red-600 shrink-0"></i><span>Поиск слепых зон</span></div>
+            </div>
+            <div class="absolute inset-0 rounded-2xl bg-red-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          </div>
+          
+          <div class="agent-card reveal bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <div class="w-14 h-14 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-lg mb-5 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="git-merge" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Оркестратор</h3>
+            <p class="text-sm font-semibold text-emerald-600 mb-3">Синтезирует итог</p>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">Сводит мнения воедино, формирует структурированный вывод для врача</p>
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 text-sm text-slate-500"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Синтез мнений</span></div>
+              <div class="flex items-center gap-2 text-sm text-slate-500"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Финальное решение</span></div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mt-16 p-8 bg-slate-50 rounded-3xl border border-slate-100 reveal">
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-white font-bold shrink-0">1</div>
+              <div><div class="font-semibold text-slate-900">Пациент описывает симптомы</div><div class="text-sm text-slate-500">В Telegram</div></div>
+            </div>
+            <div class="hidden lg:block w-12 h-px bg-slate-300"></div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-white font-bold shrink-0">2</div>
+              <div><div class="font-semibold text-slate-900">Агенты спорят</div><div class="text-sm text-slate-500">Каждый в своей роли</div></div>
+            </div>
+            <div class="hidden lg:block w-12 h-px bg-slate-300"></div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-white font-bold shrink-0">3</div>
+              <div><div class="font-semibold text-slate-900">Скептик ловит ошибки</div><div class="text-sm text-slate-500">Проверяет логику</div></div>
+            </div>
+            <div class="hidden lg:block w-12 h-px bg-slate-300"></div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold shrink-0">4</div>
+              <div><div class="font-semibold text-slate-900">Врач получает итог</div><div class="text-sm text-slate-500">Готовый паспорт</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="py-24 lg:py-32 bg-slate-900 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5" style="background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0); background-size: 40px 40px;"></div>
+      
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div class="reveal">
+            <span class="inline-block text-cyan-400 font-semibold text-sm tracking-wider uppercase mb-6">Смотрите изнутри</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight">Реальная переписка агентов</h2>
+            <p class="text-lg text-slate-400 leading-relaxed mb-8">Не презентация — процесс, который можно прочитать. Вот как скептик поймал ошибку в реальном кейсе.</p>
+            
+            <div class="p-6 bg-red-500/10 border border-red-500/20 rounded-2xl mb-8">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-xl bg-red-500 flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-alert" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-red-400 mb-2">Скептик поймал критическую ошибку</div>
+                  <p class="text-slate-300 text-sm leading-relaxed">Без скептика консилиум шёл бы по неверному пути. Утренняя тошнота натощак — это гастрит, не желчный.</p>
+                </div>
+              </div>
+            </div>
+            
+            <a href="#cta" class="inline-flex items-center bg-cyan-500 hover:bg-cyan-600 text-white font-semibold px-8 py-4 rounded-md text-base shadow-lg shadow-cyan-500/25 transition-all hover:scale-105 group">
+              Хочу такую систему
+              <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+          </div>
+          
+          <div class="relative reveal stagger-2">
+            <div class="bg-slate-800 rounded-3xl shadow-2xl overflow-hidden border border-slate-700">
+              <div class="flex items-center justify-between px-6 py-4 bg-slate-800 border-b border-slate-700">
+                <div class="flex items-center gap-3">
+                  <div class="flex -space-x-2">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 border-2 border-slate-800"></div>
+                    <div class="w-8 h-8 rounded-full bg-violet-500 border-2 border-slate-800"></div>
+                    <div class="w-8 h-8 rounded-full bg-red-500 border-2 border-slate-800"></div>
+                    <div class="w-8 h-8 rounded-full bg-emerald-500 border-2 border-slate-800"></div>
+                  </div>
+                  <span class="text-white font-semibold">AI-Консилиум</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                  <span class="text-slate-400 text-sm">Онлайн</span>
+                </div>
+              </div>
+              
+              <div class="p-6 space-y-4">
+                <div class="flex gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-slate-500 flex items-center justify-center shrink-0 text-white text-xs font-bold">П</div>
+                  <div class="max-w-[80%] p-4 rounded-2xl bg-slate-700">
+                    <div class="text-xs font-semibold mb-1 text-slate-400">Пациент</div>
+                    <p class="text-sm leading-relaxed text-slate-200">Мужчина, 47 лет. Хроническая усталость, боли в правом подреберье после еды, периодическая тошнота утром.</p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-blue-500 flex items-center justify-center shrink-0 text-white text-xs font-bold">Г</div>
+                  <div class="max-w-[80%] p-4 rounded-2xl bg-slate-700">
+                    <div class="text-xs font-semibold mb-1 text-slate-400">Гастроэнтеролог</div>
+                    <p class="text-sm leading-relaxed text-slate-200">Рабочая версия: дисфункция желчного пузыря, возможно ДЖВП. Рекомендую УЗИ брюшной полости и биохимию.</p>
+                  </div>
+                </div>
+                <div class="flex gap-3 flex-row-reverse">
+                  <div class="w-10 h-10 rounded-xl bg-red-500 flex items-center justify-center shrink-0 text-white text-xs font-bold">С</div>
+                  <div class="max-w-[80%] p-4 rounded-2xl bg-red-500/20 border border-red-500/30">
+                    <div class="text-xs font-semibold mb-1 text-red-400">Скептик</div>
+                    <p class="text-sm leading-relaxed text-red-100">Стоп. А почему никто не спросил про утреннюю тошноту конкретнее? Она натощак или после еды?</p>
+                  </div>
+                </div>
+                <div class="flex gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500 flex items-center justify-center shrink-0 text-white text-xs font-bold">О</div>
+                  <div class="max-w-[80%] p-4 rounded-2xl bg-slate-700">
+                    <div class="text-xs font-semibold mb-1 text-slate-400">Оркестратор</div>
+                    <p class="text-sm leading-relaxed text-slate-200">Согласен со скептиком. Формирую пациенту дополнительный вопрос о тошноте.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For Whom Section -->
+    <section id="for-whom" class="py-24 lg:py-32 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="inline-block text-cyan-600 font-semibold text-sm tracking-wider uppercase bg-cyan-50 px-4 py-2 rounded-full mb-6">Для кого</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Кому нужен консилиум</h2>
+          <p class="text-lg text-slate-600 leading-relaxed">Три сегмента — одна архитектура. <strong class="text-slate-800">Подстраивается</strong> под вашу нишу.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-3 gap-8">
+          <div class="segment-card reveal bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <div class="w-16 h-16 rounded-2xl bg-blue-500 flex items-center justify-center text-white shadow-lg mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="building-2" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Клиники и гастроцентры</h3>
+            <div class="mb-6">
+              <div class="flex items-center gap-2 text-red-500 text-sm font-semibold mb-2"><i data-lucide="trending-up" class="w-4 h-4"></i><span>Проблема</span></div>
+              <p class="text-slate-600 text-sm leading-relaxed">Администратор тратит 4 часа в день на типовые вопросы. Врач теряет 15 минут на сбор анамнеза.</p>
+            </div>
+            <div class="mb-6">
+              <div class="flex items-center gap-2 text-cyan-600 text-sm font-semibold mb-2"><i data-lucide="check" class="w-4 h-4"></i><span>Решение</span></div>
+              <p class="text-slate-600 text-sm leading-relaxed">Пациент приходит подготовленным. Анамнез собран. Три агента проверили друг друга.</p>
+            </div>
+            <div class="flex items-center gap-2 text-emerald-600 text-sm font-semibold mb-6">
+              <i data-lucide="clock" class="w-4 h-4"></i><span>Экономия 5 часов в день</span>
+            </div>
+            <div class="pt-6 border-t border-slate-100">
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-bold text-slate-900">от 50 000 ₽</span>
+                <span class="text-slate-500 text-sm">разовое внедрение</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="segment-card reveal bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <div class="w-16 h-16 rounded-2xl bg-violet-500 flex items-center justify-center text-white shadow-lg mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="user-circle" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Нутрициологи, коучи, психологи</h3>
+            <div class="mb-6">
+              <div class="flex items-center gap-2 text-red-500 text-sm font-semibold mb-2"><i data-lucide="trending-up" class="w-4 h-4"></i><span>Проблема</span></div>
+              <p class="text-slate-600 text-sm leading-relaxed">Потолок личного времени: 250к/мес и выше не прыгнешь. 3–4 часа в день на рутину.</p>
+            </div>
+            <div class="mb-6">
+              <div class="flex items-center gap-2 text-cyan-600 text-sm font-semibold mb-2"><i data-lucide="check" class="w-4 h-4"></i><span>Решение</span></div>
+              <p class="text-slate-600 text-sm leading-relaxed">Три агента разбирают анкету вместо вас. Один задаёт вопросы, другой даёт рекомендации, третий ищет ошибки.</p>
+            </div>
+            <div class="flex items-center gap-2 text-emerald-600 text-sm font-semibold mb-6">
+              <i data-lucide="clock" class="w-4 h-4"></i><span>Работаете только с готовыми</span>
+            </div>
+            <div class="pt-6 border-t border-slate-100">
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-bold text-slate-900">25 000 ₽</span>
+                <span class="text-slate-500 text-sm">/месяц</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="segment-card reveal bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+            <div class="w-16 h-16 rounded-2xl bg-emerald-500 flex items-center justify-center text-white shadow-lg mb-6 group-hover:scale-110 transition-transform duration-300">
+              <i data-lucide="code-2" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Агентства и разработчики</h3>
+            <div class="mb-6">
+              <div class="flex items-center gap-2 text-red-500 text-sm font-semibold mb-2"><i data-lucide="trending-up" class="w-4 h-4"></i><span>Проблема</span></div>
+              <p class="text-slate-600 text-sm leading-relaxed">Клиент пришёл с задачей, которую вы не умеете делать. Нужна мультиагентная архитектура.</p>
+            </div>
+            <div class="mb-6">
+              <div class="flex items-center gap-2 text-cyan-600 text-sm font-semibold mb-2"><i data-lucide="check" class="w-4 h-4"></i><span>Решение</span></div>
+              <p class="text-slate-600 text-sm leading-relaxed">White-label решение. Паттерны Council of AIs, Round-Robin, Hierarchical Swarm — под ключ.</p>
+            </div>
+            <div class="flex items-center gap-2 text-emerald-600 text-sm font-semibold mb-6">
+              <i data-lucide="clock" class="w-4 h-4"></i><span>Расширяете портфолио</span>
+            </div>
+            <div class="pt-6 border-t border-slate-100">
+              <div class="flex items-baseline gap-2">
+                <span class="text-3xl font-bold text-slate-900">по запросу</span>
+                <span class="text-slate-500 text-sm">white-label</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-white border-y border-slate-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+          <div class="text-center reveal">
+            <div class="text-4xl sm:text-5xl lg:text-6xl font-bold text-cyan-500 mb-3">14 дней</div>
+            <div class="text-slate-600 text-sm sm:text-base">пилот без обязательств</div>
+          </div>
+          <div class="text-center reveal stagger-1">
+            <div class="text-4xl sm:text-5xl lg:text-6xl font-bold text-emerald-500 mb-3">15 минут</div>
+            <div class="text-slate-600 text-sm sm:text-base">экономия на каждом пациенте</div>
+          </div>
+          <div class="text-center reveal stagger-2">
+            <div class="text-4xl sm:text-5xl lg:text-6xl font-bold text-blue-500 mb-3">88 часов</div>
+            <div class="text-slate-600 text-sm sm:text-base">типовых вопросов в месяц</div>
+          </div>
+          <div class="text-center reveal stagger-3">
+            <div class="text-4xl sm:text-5xl lg:text-6xl font-bold text-violet-500 mb-3">4 агента</div>
+            <div class="text-slate-600 text-sm sm:text-base">проверяют друг друга</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 lg:py-32 bg-slate-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+          <span class="inline-block text-cyan-600 font-semibold text-sm tracking-wider uppercase bg-cyan-50 px-4 py-2 rounded-full mb-6">Тарифы</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Старт за 14 дней</h2>
+          <p class="text-lg text-slate-600 leading-relaxed">Пилот без обязательств. Если не подойдёт — просто <strong class="text-slate-800">удалите бот</strong>.</p>
+        </div>
+        
+        <div class="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div class="pricing-card reveal relative bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+            <div class="text-center mb-6">
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Пилот</h3>
+              <p class="text-slate-500 text-sm">Попробуйте без риска</p>
+            </div>
+            <div class="text-center mb-8">
+              <div class="flex items-baseline justify-center gap-1">
+                <span class="text-4xl font-bold text-slate-900">Бесплатно</span>
+              </div>
+              <div class="text-slate-500 text-sm mt-1">14 дней</div>
+            </div>
+            <ul class="space-y-3 mb-8 flex-1">
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">Настройка под вашу нишу</span></li>
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">2 агента в консилиуме</span></li>
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">Поддержка в Telegram</span></li>
+            </ul>
+            <a href="#cta" class="inline-flex items-center justify-center border border-slate-300 text-slate-700 hover:bg-slate-50 w-full py-4 rounded-md font-semibold transition-all hover:scale-[1.02]">Начать пилот</a>
+          </div>
+          
+          <div class="pricing-card reveal relative bg-white rounded-3xl p-8 border border-cyan-200 shadow-xl shadow-cyan-500/10 lg:scale-110 z-10 transition-all duration-300 flex flex-col h-full">
+            <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+              <span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-cyan-500 text-white text-sm font-bold rounded-full shadow-lg shadow-cyan-500/25 whitespace-nowrap"><i data-lucide="star" class="w-4 h-4 fill-current"></i>Популярный</span>
+            </div>
+            <div class="text-center mb-6">
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Клиника</h3>
+              <p class="text-slate-500 text-sm">Полная настройка под вашу клинику</p>
+            </div>
+            <div class="text-center mb-8">
+              <div class="flex items-baseline justify-center gap-1">
+                <span class="text-4xl font-bold text-cyan-600">50 000 ₽</span>
+              </div>
+              <div class="text-slate-500 text-sm mt-1">разовое внедрение</div>
+            </div>
+            <ul class="space-y-3 mb-8 flex-1">
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">4 агента в консилиуме</span></li>
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">Настройка под ваши протоколы</span></li>
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">Интеграция с МИС</span></li>
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">30 дней поддержки</span></li>
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">Безлимитные пациенты</span></li>
+            </ul>
+            <a href="#cta" class="inline-flex items-center justify-center bg-cyan-500 hover:bg-cyan-600 text-white w-full py-4 rounded-md font-semibold transition-all hover:scale-[1.02] shadow-lg shadow-cyan-500/25">Обсудить внедрение</a>
+          </div>
+          
+          <div class="pricing-card reveal relative bg-white rounded-3xl p-8 border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col h-full">
+            <div class="text-center mb-6">
+              <h3 class="text-xl font-bold text-slate-900 mb-2">Подписка</h3>
+              <p class="text-slate-500 text-sm">Для постоянного роста</p>
+            </div>
+            <div class="text-center mb-8">
+              <div class="flex items-baseline justify-center gap-1">
+                <span class="text-4xl font-bold text-slate-900">25 000 ₽</span>
+              </div>
+              <div class="text-slate-500 text-sm mt-1">/месяц</div>
+            </div>
+            <ul class="space-y-3 mb-8 flex-1">
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">Всё из внедрения</span></li>
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">Ежемесячные улучшения</span></li>
+              <li class="flex items-start gap-3"><div class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3 h-3"></i></div><span class="text-slate-600 text-sm">Выделенный менеджер</span></li>
+            </ul>
+            <a href="#cta" class="inline-flex items-center justify-center border border-slate-300 text-slate-700 hover:bg-slate-50 w-full py-4 rounded-md font-semibold transition-all hover:scale-[1.02]">Подключить</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 lg:py-32 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="inline-block text-cyan-600 font-semibold text-sm tracking-wider uppercase bg-cyan-50 px-4 py-2 rounded-full mb-6">FAQ</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">Вопросы и возражения</h2>
+          <p class="text-lg text-slate-600 leading-relaxed">Честные ответы на главные сомнения. Без маркетинга, по делу.</p>
+        </div>
+        
+        <div class="space-y-4 reveal">
+          <details class="group border border-slate-100 rounded-2xl px-6 bg-white open:border-cyan-200 open:shadow-lg open:shadow-cyan-500/5 transition-all">
+            <summary class="flex justify-between items-center font-semibold cursor-pointer text-slate-900 hover:text-cyan-600 py-5">
+              Это не медизделие?
+              <i data-lucide="chevron-down" class="transition-transform group-open:rotate-180 text-slate-400"></i>
+            </summary>
+            <p class="text-slate-600 leading-relaxed pb-5 pt-1">Нет. Система не ставит диагноз — она готовит к приёму. Это информационный ассистент, не диагностический инструмент. Граница чёткая и юридически чистая: мы собираем анамнез, структурируем информацию, но финальное решение всегда остаётся за врачом.</p>
+          </details>
+          
+          <details class="group border border-slate-100 rounded-2xl px-6 bg-white open:border-cyan-200 open:shadow-lg open:shadow-cyan-500/5 transition-all">
+            <summary class="flex justify-between items-center font-semibold cursor-pointer text-slate-900 hover:text-cyan-600 py-5">
+              У нас нет IT-специалиста
+              <i data-lucide="chevron-down" class="transition-transform group-open:rotate-180 text-slate-400"></i>
+            </summary>
+            <p class="text-slate-600 leading-relaxed pb-5 pt-1">Не нужен. Telegram-бот работает без интеграций. Пациент получает ссылку, отвечает на вопросы, врач видит результат в таблице. Установка занимает 2 часа, не требует технических знаний. Если что-то непонятно — мы поможем на каждом шаге.</p>
+          </details>
+          
+          <details class="group border border-slate-100 rounded-2xl px-6 bg-white open:border-cyan-200 open:shadow-lg open:shadow-cyan-500/5 transition-all">
+            <summary class="flex justify-between items-center font-semibold cursor-pointer text-slate-900 hover:text-cyan-600 py-5">
+              А если не заработает?
+              <i data-lucide="chevron-down" class="transition-transform group-open:rotate-180 text-slate-400"></i>
+            </summary>
+            <p class="text-slate-600 leading-relaxed pb-5 pt-1">Пилот 14 дней — без обязательств. Если не понравится, просто перестаёте давать ссылку пациентам. Ничего не сломается, ничего откатывать не нужно. Вы ничем не рискуете.</p>
+          </details>
+          
+          <details class="group border border-slate-100 rounded-2xl px-6 bg-white open:border-cyan-200 open:shadow-lg open:shadow-cyan-500/5 transition-all">
+            <summary class="flex justify-between items-center font-semibold cursor-pointer text-slate-900 hover:text-cyan-600 py-5">
+              Чем отличаетесь от GigaDoc?
+              <i data-lucide="chevron-down" class="transition-transform group-open:rotate-180 text-slate-400"></i>
+            </summary>
+            <p class="text-slate-600 leading-relaxed pb-5 pt-1">GigaDoc внедряется 3–6 месяцев, требует интеграций с МИС, обучения персонала. Наш пилот — 14 дней, без интеграций. У них один ответ из чёрного ящика, у нас — консилиум, где агенты проверяют друг друга. Мы не замена GigaDoc, мы другой формат: быстрее, проще, прозрачнее.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-24 lg:py-32 relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+      <div class="absolute inset-0">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
+      </div>
+      <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px); background-size: 60px 60px;"></div>
+      
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight">
+          Готовы посмотреть, как это работает на <span class="text-cyan-400">вашей задаче</span>?
+        </h2>
+        <p class="text-lg sm:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+          Обсудим пилот. 14 дней, без обязательств, без IT-отдела. Просто расскажите, что хотите автоматизировать.
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+          <a href="https://t.me/vanlukum" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-cyan-500 hover:bg-cyan-600 text-white font-semibold px-8 py-6 rounded-md text-base shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all hover:scale-[1.02] group w-full sm:w-auto">
+            <i data-lucide="message-circle" class="mr-2 w-5 h-5"></i>
+            Написать в Telegram
+            <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+          </a>
+          <a href="mailto:hello@medicalorchestra.ru" class="inline-flex items-center justify-center border border-slate-600 text-slate-300 hover:bg-slate-800 hover:text-white font-semibold px-8 py-6 rounded-md text-base w-full sm:w-auto transition-colors">
+            <i data-lucide="mail" class="mr-2 w-5 h-5"></i>
+            Или на email
+          </a>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
+          <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-emerald-500"></div><span>Ответ за 2 часа</span></div>
+          <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-emerald-500"></div><span>Без спама</span></div>
+          <div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-emerald-500"></div><span>Конфиденциально</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+        <div class="col-span-2 md:col-span-1">
+          <a href="#" class="flex items-center gap-2 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-cyan-600 flex items-center justify-center text-white font-bold">MO</div>
+            <span class="font-semibold text-white text-lg">Medical Orchestra</span>
+          </a>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            AI-консилиумы для медицины и экспертов. Не боты — архитектуры.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold text-white mb-4">Продукт</h4>
+          <ul class="space-y-3">
+            <li><a href="#how-it-works" class="text-slate-400 hover:text-white text-sm transition-colors">Как работает</a></li>
+            <li><a href="#for-whom" class="text-slate-400 hover:text-white text-sm transition-colors">Для кого</a></li>
+            <li><a href="#pricing" class="text-slate-400 hover:text-white text-sm transition-colors">Тарифы</a></li>
+            <li><a href="#faq" class="text-slate-400 hover:text-white text-sm transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold text-white mb-4">Контакты</h4>
+          <ul class="space-y-3">
+            <li><a href="https://t.me/vanlukum" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm transition-colors"><i data-lucide="message-circle" class="w-4 h-4"></i>Telegram</a></li>
+            <li><a href="mailto:hello@medicalorchestra.ru" class="flex items-center gap-2 text-slate-400 hover:text-white text-sm transition-colors"><i data-lucide="file-text" class="w-4 h-4"></i>hello@medicalorchestra.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-slate-500 text-sm">© 2026 Medical Orchestra. Все права защищены.</p>
+        <div class="flex items-center gap-6">
+          <a href="https://t.me/vanlukum" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-cyan-400 transition-colors"><i data-lucide="message-circle" class="w-5 h-5"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Intersection Observer for Reveal Animations
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-slide-up');
+            entry.target.classList.remove('opacity-0');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      
+      // Header scroll effect
+      const header = document.getElementById('main-header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 20) {
+          header.classList.add('bg-white/95', 'backdrop-blur-md', 'border-b', 'border-slate-200', 'shadow-sm');
+          header.classList.remove('bg-transparent');
+        } else {
+          header.classList.remove('bg-white/95', 'backdrop-blur-md', 'border-b', 'border-slate-200', 'shadow-sm');
+          header.classList.add('bg-transparent');
+        }
+      });
+      
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      // Close mobile menu on link click
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>
